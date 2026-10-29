@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "bazar-dor",
+    "name": "Bazar Dor",
+    "description": "A Bengali-localized market price explorer for browsing daily product prices, categories, price trends, and product details, with authentication and profile management.",
+    "repositoryUrl": "https://github.com/nayanhalder730/bazar-dor-web",
+    "liveUrl": "https://bazar-dor-web-eight.vercel.app/",
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "HeroUI",
+      "Better Auth",
+      "MongoDB",
+      "React Fast Marquee",
+      "React Toastify"
+    ]
+  },
+  {
+    "slug": "news-channel-app",
+    "name": "News Channel App",
+    "description": "A Bangla news portal that presents categorized news, a latest-headline ticker, most-read stories, and article details from an external news API, with email/password authentication.",
+    "repositoryUrl": "https://github.com/nayanhalder730/news-chanel-app",
+    "liveUrl": null,
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "DaisyUI",
+      "HeroUI",
+      "Better Auth",
+      "MongoDB",
+      "React Fast Marquee"
+    ]
+  },
+  {
+    "slug": "fitlog",
+    "name": "FitLog",
+    "description": "A workout library for browsing exercises, viewing workout details, building a daily plan, saving workouts, and marking completed exercises.",
+    "repositoryUrl": "https://github.com/nayanhalder730/fit-log-projects",
+    "liveUrl": "https://fit-log-projects.vercel.app/",
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "DaisyUI",
+      "React Toastify",
+      "React Context",
+      "REST API"
+    ]
+  },
+  {
+    "slug": "dev-stack-2026",
+    "name": "Dev Stack 2026",
+    "description": "A React app for exploring technologies and assembling a personal tech stack, with toast feedback when technologies are added or removed.",
+    "repositoryUrl": "https://github.com/nayanhalder730/dev-stack-2026",
+    "liveUrl": "https://dev-stack-2026-chi.vercel.app/",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "DaisyUI",
+      "React Toastify",
+      "Vite"
+    ]
+  },
+  {
+    "slug": "a05-devstack",
+    "name": "A05 DevStack",
+    "description": "A React app for exploring technologies and assembling a personal tech stack, with toast feedback when technologies are added or removed.",
+    "repositoryUrl": "https://github.com/nayanhalder730/a05-devStack",
+    "liveUrl": null,
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "DaisyUI",
+      "React Toastify",
+      "Vite"
+    ]
+  },
+  {
+    "slug": "devconf-2026",
+    "name": "DevConf 2026",
+    "description": "A static conference landing page with hero, speaker, pricing, and hackathon sections built with semantic HTML and custom CSS.",
+    "repositoryUrl": "https://github.com/nayanhalder730/DevConf-2026",
+    "liveUrl": "https://nayanhalder730.github.io/DevConf-2026/",
+    "technologies": ["HTML5", "CSS3", "Font Awesome"]
+  }
+]

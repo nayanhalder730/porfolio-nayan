@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# portfolio-nayan
 
-## Getting Started
+Personal portfolio built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, and Lucide React.
 
-First, run the development server:
+## Stack
+
+- Next.js 16.4.3 with the App Router and Turbopack
+- React 19.3
+- TypeScript 5 (strict)
+- Tailwind CSS v4 via the `@tailwindcss/turbopack` loader
+- Lucide React icons
+
+## Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev        # start the Turbopack dev server
+npm run build      # production build
+npm run start      # serve the production build
+npm run lint       # ESLint
+npm run lint:fix   # ESLint with autofix
+npm run typecheck  # generate route types, then run tsc
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/app/layout.tsx` — root layout, fonts, and site metadata
+- `src/app/page.tsx` — home route and request-time data loading
+- `src/app/globals.css` — Tailwind import, theme tokens, and global styles
+- `src/components/` — layout, section, and reusable UI components
+- `src/lib/portfolio-data.ts` — typed JSON fetching and runtime validation
+- `src/types/` — shared TypeScript types
+- `public/data/portfolio.json` — profile, skills, education, and experience content
+- `public/data/projects.json` — the six portfolio projects
+- `public/` — other static assets
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Content
 
-## Learn More
+Portfolio content lives in `public/data/portfolio.json` and
+`public/data/projects.json`. The homepage fetches both files from
+`/data/portfolio.json` and `/data/projects.json`, validates their shape, and
+caches the result for an hour.
 
-To learn more about Next.js, take a look at the following resources:
+Server-side fetches need an absolute URL. The app derives one from the incoming
+request host and protocol. For deployments with a fixed public origin, set
+`NEXT_PUBLIC_SITE_URL` (for example, `https://example.com`) to override it.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Tailwind is configured through the Turbopack loader in `next.config.ts`; there is no PostCSS config.

@@ -1,0 +1,69 @@
+{
+  "name": "Nayan Halder",
+  "role": "MERN Stack Developer",
+  "location": "Dhaka, Bangladesh",
+  "email": "nayanha733@gmail.com",
+  "about": "I am learning to build modern web applications and want to become a full-stack developer. I started learning through YouTube and online courses about a year ago. I enjoy coding, gaming, and travelling.",
+  "experienceNote": "No professional experience yet.",
+  "socials": [
+    {
+      "platform": "github",
+      "label": "GitHub",
+      "url": "https://github.com/nayanhalder730"
+    },
+    {
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/nayan-halder-dev"
+    },
+    {
+      "platform": "facebook",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/nayan81xd"
+    },
+    {
+      "platform": "email",
+      "label": "Email",
+      "url": "mailto:nayanha733@gmail.com"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Frontend",
+      "items": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "category": "Backend",
+      "items": ["Node.js", "Express.js"]
+    },
+    {
+      "category": "Database",
+      "items": ["MongoDB"]
+    },
+    {
+      "category": "Authentication",
+      "items": ["Better Auth"]
+    }
+  ],
+  "education": [
+    {
+      "level": "Higher Secondary Certificate (HSC)",
+      "status": "completed",
+      "description": "Completed the Higher Secondary Certificate (HSC)."
+    },
+    {
+      "level": "University",
+      "status": "incomplete",
+      "description": "University education has not been completed."
+    }
+  ],
+  "experience": []
+}
