@@ -1,15 +1,9 @@
-import { cacheLife } from "next/cache";
+import Image from "next/image";
 import { ArrowUp } from "lucide-react";
 import type { Profile } from "@/types";
 import { SocialLinks } from "@/components/ui/social-links";
 import { Container } from "@/components/ui/container";
 import { footerNav } from "./navigation";
-
-async function CopyrightYear() {
-  "use cache";
-  cacheLife("days");
-  return <>{new Date().getFullYear()}</>;
-}
 
 interface FooterProps {
   readonly profile: Profile;
@@ -26,9 +20,15 @@ export function Footer({ profile }: FooterProps) {
               aria-label={`${profile.name} — back to top`}
               className="inline-flex items-center gap-3"
             >
-              <span className="grid size-9 place-items-center rounded-xl border border-violet-400/30 bg-gradient-to-br from-violet-500/25 to-sky-500/15 font-mono text-sm font-semibold text-violet-200">
-                NH
-              </span>
+              <Image
+                src="/profil.jpg"
+                alt={`${profile.name} logo`}
+                width={1254}
+                height={1254}
+                priority
+                sizes="40px"
+                className="size-9 rounded-xl border border-violet-400/30 object-cover sm:size-10"
+              />
               <span className="text-sm font-semibold tracking-tight text-white">
                 {profile.name}
               </span>
@@ -90,9 +90,6 @@ export function Footer({ profile }: FooterProps) {
         </div>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-white/5 pt-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © <CopyrightYear /> {profile.name}. All rights reserved.
-          </p>
           <p className="font-mono">
             Built with Next.js, Tailwind CSS, and Lucide
           </p>

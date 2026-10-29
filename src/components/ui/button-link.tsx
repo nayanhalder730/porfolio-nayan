@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+
+import type { ReactNode, MouseEvent } from "react";
 
 type ButtonVariant = "primary" | "secondary" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
@@ -11,6 +12,7 @@ interface ButtonLinkProps {
   readonly external?: boolean;
   readonly className?: string;
   readonly ariaLabel?: string;
+  readonly download?: string | boolean;
 }
 
 const base =
@@ -38,13 +40,17 @@ export function ButtonLink({
   external = false,
   className = "",
   ariaLabel,
+  download,
 }: ButtonLinkProps) {
   return (
     <a
       href={href}
       aria-label={ariaLabel}
       className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      {...(download !== undefined ? { download } : {})}
+      {...(external
+        ? { target: "_blank", rel: "noopener noreferrer" }
+        : {})}
     >
       {children}
     </a>

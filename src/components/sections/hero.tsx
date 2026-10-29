@@ -1,3 +1,5 @@
+
+import Image from "next/image";
 import {
   ArrowRight,
   FolderGit2,
@@ -5,12 +7,13 @@ import {
   Layers,
   Mail,
   MapPin,
-  Terminal,
+  Download,
 } from "lucide-react";
 import type { Profile, Project } from "@/types";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { SocialLinks } from "@/components/ui/social-links";
+import { RESUME_CONFIG } from "@/lib/resume";
 
 interface HeroProps {
   readonly profile: Profile;
@@ -22,6 +25,8 @@ export function Hero({ profile, projects }: HeroProps) {
     (total, group) => total + group.items.length,
     0,
   );
+
+  const hasResume = RESUME_CONFIG.path !== "/resume.pdf";
 
   return (
     <section
@@ -67,9 +72,29 @@ export function Hero({ profile, projects }: HeroProps) {
                   aria-hidden="true"
                 />
               </ButtonLink>
+
               <ButtonLink href="#contact" variant="secondary" size="lg">
                 <Mail className="size-4" aria-hidden="true" />
                 Contact me
+              </ButtonLink>
+
+              <ButtonLink
+                href={hasResume ? RESUME_CONFIG.path : "#contact"}
+                variant="secondary"
+                size="lg"
+                download={
+                  hasResume
+                    ? `${profile.name}-resume.pdf`
+                    : undefined
+                }
+                ariaLabel={
+                  hasResume
+                    ? "Download resume"
+                    : "Resume coming soon; contact me"
+                }
+              >
+                <Download className="size-4" aria-hidden="true" />
+                {hasResume ? "Download Resume" : "Resume coming soon"}
               </ButtonLink>
             </div>
 
@@ -112,66 +137,15 @@ export function Hero({ profile, projects }: HeroProps) {
             />
 
             <div className="relative min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c15]/90 shadow-2xl shadow-black/50 backdrop-blur">
-              <div className="flex items-center justify-between border-b border-white/8 px-4 py-3">
-                <div className="flex items-center gap-1.5" aria-hidden="true">
-                  <span className="size-2.5 rounded-full bg-red-400/70" />
-                  <span className="size-2.5 rounded-full bg-amber-300/70" />
-                  <span className="size-2.5 rounded-full bg-emerald-400/70" />
-                </div>
-                <span className="font-mono text-[11px] text-zinc-500">
-                  developer.ts
-                </span>
-                <Terminal className="size-3.5 text-zinc-600" aria-hidden="true" />
-              </div>
-
-              <pre className="overflow-x-auto whitespace-pre-wrap break-words p-5 font-mono text-[11.5px] leading-6 text-zinc-300 sm:text-[13px]">
-                <code>
-                  <span className="text-violet-300">const</span>{" "}
-                  <span className="text-sky-300">developer</span>{" "}
-                  <span className="text-zinc-500">=</span>{" "}
-                  <span className="text-zinc-400">{"{"}</span>
-                  {"\n"}
-                  {"  "}
-                  <span className="text-zinc-400">name</span>
-                  <span className="text-zinc-500">:</span>{" "}
-                  <span className="text-emerald-300">
-                    &quot;{profile.name}&quot;
-                  </span>
-                  <span className="text-zinc-500">,</span>
-                  {"\n"}
-                  {"  "}
-                  <span className="text-zinc-400">role</span>
-                  <span className="text-zinc-500">:</span>{" "}
-                  <span className="text-emerald-300">
-                    &quot;{profile.role}&quot;
-                  </span>
-                  <span className="text-zinc-500">,</span>
-                  {"\n"}
-                  {"  "}
-                  <span className="text-zinc-400">location</span>
-                  <span className="text-zinc-500">:</span>{" "}
-                  <span className="text-emerald-300">
-                    &quot;{profile.location}&quot;
-                  </span>
-                  <span className="text-zinc-500">,</span>
-                  {"\n"}
-                  {"  "}
-                  <span className="text-zinc-400">focus</span>
-                  <span className="text-zinc-500">:</span>{" "}
-                  <span className="text-emerald-300">
-                    &quot;Full-stack development&quot;
-                  </span>
-                  <span className="text-zinc-500">,</span>
-                  {"\n"}
-                  {"  "}
-                  <span className="text-zinc-400">learning</span>
-                  <span className="text-zinc-500">:</span>{" "}
-                  <span className="text-amber-300">true</span>
-                  <span className="text-zinc-500">,</span>
-                  {"\n"}
-                  <span className="text-zinc-400">{"};"}</span>
-                </code>
-              </pre>
+              <Image
+                src="/profil.jpg"
+                alt={`${profile.name} — professional profile photo`}
+                width={800}
+                height={800}
+                priority
+                sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 400px"
+                className="block h-full w-full object-cover"
+              />
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/8 px-5 py-3">
                 <span className="inline-flex items-center gap-2 text-[11px] text-zinc-500">
@@ -181,7 +155,9 @@ export function Hero({ profile, projects }: HeroProps) {
                   />
                   Learning full-stack development
                 </span>
-                <span className="font-mono text-[10px] text-zinc-600">v1.0</span>
+                <span className="font-mono text-[10px] text-zinc-600">
+                  v1.0
+                </span>
               </div>
             </div>
 

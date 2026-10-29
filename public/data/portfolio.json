@@ -2,7 +2,9 @@
   "name": "Nayan Halder",
   "role": "MERN Stack Developer",
   "location": "Dhaka, Bangladesh",
-  "email": "nayanha733@gmail.com",
+  "email": "nayanh730@gmail.com",
+  "phone": null,
+  "whatsapp": null,
   "about": "I am learning to build modern web applications and want to become a full-stack developer. I started learning through YouTube and online courses about a year ago. I enjoy coding, gaming, and travelling.",
   "experienceNote": "No professional experience yet.",
   "socials": [
@@ -24,7 +26,7 @@
     {
       "platform": "email",
       "label": "Email",
-      "url": "mailto:nayanha733@gmail.com"
+      "url": "mailto:nayanh730@gmail.com"
     }
   ],
   "skills": [

@@ -93,6 +93,8 @@ function isProfile(value: unknown): value is Profile {
     isString(value.role) &&
     isString(value.location) &&
     isString(value.email) &&
+    (value.phone === null || isString(value.phone)) &&
+    (value.whatsapp === null || isString(value.whatsapp)) &&
     isString(value.about) &&
     isString(value.experienceNote) &&
     Array.isArray(value.socials) &&
@@ -112,9 +114,15 @@ function isProject(value: unknown): value is Project {
     isString(value.slug) &&
     isString(value.name) &&
     isString(value.description) &&
+    (value.image === null || isString(value.image)) &&
+    isStringArray(value.technologies) &&
     isString(value.repositoryUrl) &&
+    (value.githubUrl === null || isString(value.githubUrl)) &&
     (value.liveUrl === null || isString(value.liveUrl)) &&
-    isStringArray(value.technologies)
+    isStringArray(value.features) &&
+    isStringArray(value.challenges) &&
+    isStringArray(value.solutions) &&
+    isStringArray(value.futureImprovements)
   );
 }
 

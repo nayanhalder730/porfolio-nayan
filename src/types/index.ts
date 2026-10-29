@@ -32,6 +32,8 @@ export interface Profile {
   readonly role: string;
   readonly location: string;
   readonly email: string;
+  readonly phone: string | null;
+  readonly whatsapp: string | null;
   readonly about: string;
   readonly experienceNote: string;
   readonly socials: readonly SocialLink[];
@@ -44,7 +46,13 @@ export interface Project {
   readonly slug: string;
   readonly name: string;
   readonly description: string;
-  readonly repositoryUrl: string;
-  readonly liveUrl: string | null;
+  readonly image: string | null;
   readonly technologies: readonly string[];
+  readonly repositoryUrl: string;
+  readonly githubUrl: string | null;
+  readonly liveUrl: string | null;
+  readonly features: readonly string[];
+  readonly challenges: readonly string[];
+  readonly solutions: readonly string[];
+  readonly futureImprovements: readonly string[];
 }

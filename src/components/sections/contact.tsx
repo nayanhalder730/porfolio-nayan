@@ -10,6 +10,9 @@ interface ContactProps {
 }
 
 export function Contact({ profile }: ContactProps) {
+  const phoneNumber = profile.phone ?? null;
+  const whatsappNumber = profile.whatsapp ?? null;
+
   return (
     <section
       id="contact"
@@ -36,7 +39,7 @@ export function Contact({ profile }: ContactProps) {
                 description="Have a question, an idea, or an opportunity? Email is the most reliable way to reach me."
               />
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:flex-wrap">
                 <ButtonLink
                   href={`mailto:${profile.email}`}
                   size="lg"
@@ -45,6 +48,32 @@ export function Contact({ profile }: ContactProps) {
                   <Mail className="size-5" aria-hidden="true" />
                   {profile.email}
                 </ButtonLink>
+
+                {phoneNumber ? (
+                  <ButtonLink
+                    href={`tel:${phoneNumber}`}
+                    variant="secondary"
+                    size="lg"
+                    ariaLabel={`Call ${profile.name} at ${phoneNumber}`}
+                  >
+                    <span className="size-5" aria-hidden="true">📞</span>
+                    {phoneNumber}
+                  </ButtonLink>
+                ) : null}
+
+                {whatsappNumber ? (
+                  <ButtonLink
+                    href={`https://wa.me/${whatsappNumber.replace(/\D/g, "")}`}
+                    external
+                    variant="secondary"
+                    size="lg"
+                    ariaLabel={`WhatsApp ${profile.name}`}
+                  >
+                    <span className="size-5" aria-hidden="true">💬</span>
+                    WhatsApp
+                  </ButtonLink>
+                ) : null}
+
                 <span className="inline-flex items-center gap-2 px-1 text-sm text-zinc-400">
                   <MapPin
                     className="size-4 text-violet-300"
@@ -53,6 +82,14 @@ export function Contact({ profile }: ContactProps) {
                   {profile.location}
                 </span>
               </div>
+
+              {!phoneNumber && !whatsappNumber && (
+                <p className="mt-4 text-sm text-zinc-500">
+                  Phone and WhatsApp contact details are not yet provided. Add
+                  them to <code className="font-mono">public/data/portfolio.json</code>
+                  to display them here.
+                </p>
+              )}
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-[#08080c]/40 p-5 backdrop-blur">
