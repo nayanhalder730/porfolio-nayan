@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ExternalLink, FolderGit2, Lightbulb, Sparkles } from "lucide-react";
+import { ExternalLink, FolderGit2, Sparkles } from "lucide-react";
 import type { Project } from "@/types";
 import { GitHubIcon } from "@/components/ui/brand-icons";
 import { ButtonLink } from "./button-link";
@@ -19,10 +19,16 @@ interface ProjectCardProps {
   readonly index: number;
 }
 
+function hasUrl(url: string | null | undefined): url is string {
+  return typeof url === "string" && url.trim().length > 0;
+}
+
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const palette = palettes[index % palettes.length];
-  const hasLiveDemo = Boolean(project.liveUrl);
-  const repositoryUrl = project.githubUrl ?? project.repositoryUrl;
+  const clientRepoUrl =
+    project.clientRepositoryUrl ?? project.githubUrl ?? project.repositoryUrl;
+  const serverRepoUrl = project.serverRepositoryUrl;
+  const hasLiveDemo = hasUrl(project.liveUrl);
   const hasNotes =
     project.features.length > 0 ||
     project.challenges.length > 0 ||
@@ -166,18 +172,33 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         ) : null}
 
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
-          <ButtonLink
-            href={repositoryUrl}
-            external
-            size="sm"
-            variant="secondary"
-            ariaLabel={`${project.name} GitHub repository (opens in a new tab)`}
-          >
-            <GitHubIcon className="size-4" />
-            GitHub
-          </ButtonLink>
+          {hasUrl(clientRepoUrl) ? (
+            <ButtonLink
+              href={clientRepoUrl}
+              external
+              size="sm"
+              variant="secondary"
+              ariaLabel={`${project.name} client repository (opens in a new tab)`}
+            >
+              <GitHubIcon className="size-4" />
+              Client Repo
+            </ButtonLink>
+          ) : null}
 
-          {project.liveUrl ? (
+          {hasUrl(serverRepoUrl) ? (
+            <ButtonLink
+              href={serverRepoUrl}
+              external
+              size="sm"
+              variant="secondary"
+              ariaLabel={`${project.name} server repository (opens in a new tab)`}
+            >
+              <FolderGit2 className="size-4" aria-hidden="true" />
+              Server Repo
+            </ButtonLink>
+          ) : null}
+
+          {hasUrl(project.liveUrl) ? (
             <ButtonLink
               href={project.liveUrl}
               external
@@ -186,14 +207,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               ariaLabel={`${project.name} live demo (opens in a new tab)`}
             >
               <ExternalLink className="size-4" aria-hidden="true" />
-              Live demo
+              Live Demo
             </ButtonLink>
-          ) : (
-            <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-line-strong px-3 py-2 text-xs text-subtle">
-              <Lightbulb className="size-3.5" aria-hidden="true" />
-              No live demo
-            </span>
-          )}
+          ) : null}
         </div>
       </div>
     </article>

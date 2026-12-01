@@ -120,8 +120,17 @@ function isProject(value: unknown): value is Project {
     (value.image === null || isString(value.image)) &&
     isStringArray(value.technologies) &&
     isString(value.repositoryUrl) &&
+    (value.clientRepositoryUrl === undefined ||
+      value.clientRepositoryUrl === null ||
+      isString(value.clientRepositoryUrl)) &&
+    (value.serverRepositoryUrl === undefined ||
+      value.serverRepositoryUrl === null ||
+      isString(value.serverRepositoryUrl)) &&
     (value.githubUrl === null || isString(value.githubUrl)) &&
     (value.liveUrl === null || isString(value.liveUrl)) &&
+    (value.serverLiveUrl === undefined ||
+      value.serverLiveUrl === null ||
+      isString(value.serverLiveUrl)) &&
     isStringArray(value.features) &&
     isStringArray(value.challenges) &&
     isStringArray(value.solutions) &&

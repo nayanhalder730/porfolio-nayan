@@ -1,9 +1,102 @@
 [
   {
+  "slug": "mentor-lagbe",
+  "name": "MentorLagbe",
+  "description": "A full-stack tuition and mentorship platform that connects students with tutors. It provides role-based authentication, tuition management, student applications, admin moderation, and subscription-based payment features.",
+  "image": "/project_image/mentorLagbe.png",
+  "repositoryUrl": "https://github.com/nayanhalder730/mentor_lagbe_client",
+  "clientRepositoryUrl": "https://github.com/nayanhalder730/mentor_lagbe_client",
+  "serverRepositoryUrl": "https://github.com/nayanhalder730/mentor_lagbe_server",
+  "githubUrl": null,
+  "liveUrl": "https://mentor-lagbe-client-dun.vercel.app",
+  "serverLiveUrl": "https://mentor-lagbe-server-v7ji.vercel.app",
+  "technologies": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Better Auth",
+    "JWT",
+    "Stripe",
+    "ImgBB"
+  ],
+  "features": [
+    "Role-based authentication for Students, Tutors, and Admins",
+    "Tuition browsing with search and filters",
+    "Tuition creation, editing, and management",
+    "Student application submission and status tracking",
+    "Admin dashboard and tuition approval system",
+    "User and role management",
+    "Saved tuition functionality",
+    "Student and Tutor Pro subscription plans",
+    "Stripe Checkout payment integration",
+    "Profile management with image upload",
+    "Role-specific dashboard statistics"
+  ],
+  "challenges": [],
+  "solutions": [],
+  "futureImprovements": []
+},
+
+{
+  "slug": "novelnest",
+  "name": "NovelNest",
+  "description": "A full-stack online library platform that allows users to discover, collect, and borrow books. Users can manage their personal book collections, track borrowed books, and handle book returns through a modern and responsive interface.",
+  "image": "/project_image/novelNest.png",
+  "repositoryUrl": "https://github.com/nayanhalder730/novelnest-client",
+  "clientRepositoryUrl": "https://github.com/nayanhalder730/novelnest-client",
+  "serverRepositoryUrl": "https://github.com/nayanhalder730/novelnest-server",
+  "githubUrl": null,
+  "liveUrl": "https://novelnest-client.vercel.app",
+  "serverLiveUrl": "https://novelnest-server-five.vercel.app",
+  "technologies": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Better Auth",
+    "Google OAuth",
+    "shadcn/ui",
+    "Lucide React",
+    "Swiper.js"
+  ],
+  "features": [
+    "User registration and secure authentication",
+    "Google social login integration",
+    "Browse and discover books by category",
+    "View detailed book information",
+    "Add, edit, and delete books",
+    "Upload book cover images",
+    "Manage personal book collections",
+    "Borrow and return books",
+    "Track borrowing and return dates",
+    "Monitor available book copies",
+    "Protected routes for authenticated users",
+    "Dark and light theme support",
+    "Responsive design for mobile, tablet, and desktop"
+  ],
+  "challenges": [],
+  "solutions": [],
+  "futureImprovements": [
+    "Book rating and review system",
+    "Favorite books and personalized reading lists",
+    "Advanced search and sorting",
+    "Personal reading statistics",
+    "Smart book recommendations",
+    "Reading history and activity tracking"
+  ]
+},
+  {
     "slug": "bazar-dor",
     "name": "Bazar Dor",
     "description": "A Bengali-localized market price explorer for browsing daily product prices, categories, price trends, and product details, with authentication and profile management.",
-    "image": null,
+    "image": "/project_image/bazarDor.png",
     "repositoryUrl": "https://github.com/nayanhalder730/bazar-dor-web",
     "githubUrl": null,
     "liveUrl": "https://bazar-dor-web-eight.vercel.app/",
@@ -27,7 +120,7 @@
     "slug": "fitlog",
     "name": "FitLog",
     "description": "A workout library for browsing exercises, viewing workout details, building a daily plan, saving workouts, and marking completed exercises.",
-    "image": null,
+    "image": "/project_image/fitLog.png",
     "repositoryUrl": "https://github.com/nayanhalder730/fit-log-projects",
     "githubUrl": null,
     "liveUrl": "https://fit-log-projects.vercel.app/",
@@ -50,7 +143,7 @@
     "slug": "dev-stack-2026",
     "name": "Dev Stack 2026",
     "description": "A React app for exploring technologies and assembling a personal tech stack, with toast feedback when technologies are added or removed.",
-    "image": null,
+    "image": "/project_image/devStack.png",
     "repositoryUrl": "https://github.com/nayanhalder730/dev-stack-2026",
     "githubUrl": null,
     "liveUrl": "https://dev-stack-2026-chi.vercel.app/",
@@ -66,20 +159,9 @@
     "challenges": [],
     "solutions": [],
     "futureImprovements": []
-  },
-
-  {
-    "slug": "devconf-2026",
-    "name": "DevConf 2026",
-    "description": "A static conference landing page with hero, speaker, pricing, and hackathon sections built with semantic HTML and custom CSS.",
-    "image": null,
-    "repositoryUrl": "https://github.com/nayanhalder730/DevConf-2026",
-    "githubUrl": null,
-    "liveUrl": "https://nayanhalder730.github.io/DevConf-2026/",
-    "technologies": ["HTML5", "CSS3", "Font Awesome"],
-    "features": [],
-    "challenges": [],
-    "solutions": [],
-    "futureImprovements": []
   }
+
+
+
+
 ]

@@ -49,8 +49,11 @@ export interface Project {
   readonly image: string | null;
   readonly technologies: readonly string[];
   readonly repositoryUrl: string;
+  readonly clientRepositoryUrl?: string | null;
+  readonly serverRepositoryUrl?: string | null;
   readonly githubUrl: string | null;
   readonly liveUrl: string | null;
+  readonly serverLiveUrl?: string | null;
   readonly features: readonly string[];
   readonly challenges: readonly string[];
   readonly solutions: readonly string[];
