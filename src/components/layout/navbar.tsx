@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import type { Profile } from "@/types";
 import { GitHubIcon } from "@/components/ui/brand-icons";
+import { RESUME_CONFIG } from "@/lib/resume";
 import { primaryNav } from "./navigation";
 import { MobileMenu } from "./mobile-menu";
 import { ThemeToggle } from "./theme-toggle";
@@ -61,6 +62,15 @@ export function Navbar({ profile }: NavbarProps) {
         </div>
 
         <div className="flex items-center gap-2">
+          <a
+            href={RESUME_CONFIG.path}
+            download={RESUME_CONFIG.fileName}
+            aria-label={`Download resume (${RESUME_CONFIG.fileName})`}
+            title={RESUME_CONFIG.label}
+            className="grid size-9 place-items-center rounded-full border border-line-strong bg-glass text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-line-strong hover:text-accent-text"
+          >
+            <Download className="size-4" aria-hidden="true" />
+          </a>
           <ThemeToggle />
 
           <div className="hidden items-center gap-2 lg:flex">

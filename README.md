@@ -70,13 +70,13 @@ Every project's GitHub repository and live demo URL are stored in
 
 ### Resume
 
-The Hero section includes a `Download Resume` button. To wire up a real resume:
+The verified resume PDF is stored at `public/resume.pdf` and served from
+`/resume.pdf`. The Hero and Navbar include a `Download Resume` action that
+saves the file as `Nayan-Halder-Resume.pdf`; the Hero and Contact sections also
+include a `View Resume` link that opens the PDF in a new tab.
 
-1. Place your PDF file in the `public` folder (for example, `public/resume.pdf`).
-2. Update `src/lib/resume.ts` — change the `path` field in `RESUME_CONFIG`
-   to match your file (for example, `"/resume.pdf"` or `"/docs/resume.pdf"`).
-3. When the default path is unchanged, the button shows a placeholder linking
-   to the contact section instead of pointing to a nonexistent file.
+To replace the resume, overwrite `public/resume.pdf` with a valid PDF. If the
+public path changes, update the `path` field in `src/lib/resume.ts`.
 
 ### Phone and WhatsApp
 

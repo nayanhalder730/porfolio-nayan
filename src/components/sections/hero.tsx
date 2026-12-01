@@ -1,7 +1,7 @@
 import Image from "next/image";
 import {
-  ArrowRight,
   Download,
+  ExternalLink,
   FolderGit2,
   GraduationCap,
   Layers,
@@ -24,7 +24,6 @@ export function Hero({ profile, projects }: HeroProps) {
     (total, group) => total + group.items.length,
     0,
   );
-  const hasResume = RESUME_CONFIG.path !== "/resume.pdf";
 
   return (
     <section
@@ -60,25 +59,26 @@ export function Hero({ profile, projects }: HeroProps) {
                 Hi, I&apos;m {profile.name}
               </span>
               <span className="mt-4 block">
-                Building modern web experiences as a{" "}
-                <span className="text-gradient">Full Stack Developer</span>.
+                A <span className="text-gradient">Full Stack Developer</span>{" "}
+                building practical web applications.
               </span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
-              I build end-to-end web applications — from thoughtful interfaces
-              to APIs and data — turning what I learn into working projects.
-              Based in {profile.location}, focused on React, Next.js, Node.js,
-              and MongoDB.
+              I work with JavaScript, TypeScript, React.js, Next.js, Node.js and
+              Express.js to build responsive applications with APIs, databases
+              and authentication. Based in {profile.location}.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <ButtonLink href="#projects" size="lg">
-                View Projects
-                <ArrowRight
-                  className="size-4 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
+              <ButtonLink
+                href={RESUME_CONFIG.path}
+                download={RESUME_CONFIG.fileName}
+                size="lg"
+                ariaLabel={`Download ${profile.name}'s resume as ${RESUME_CONFIG.fileName}`}
+              >
+                <Download className="size-4" aria-hidden="true" />
+                {RESUME_CONFIG.label}
               </ButtonLink>
 
               <ButtonLink href="#contact" variant="secondary" size="lg">
@@ -87,20 +87,14 @@ export function Hero({ profile, projects }: HeroProps) {
               </ButtonLink>
 
               <ButtonLink
-                href={hasResume ? RESUME_CONFIG.path : "#contact"}
+                href={RESUME_CONFIG.path}
+                external
                 variant="ghost"
                 size="lg"
-                download={
-                  hasResume ? `${profile.name}-resume.pdf` : undefined
-                }
-                ariaLabel={
-                  hasResume
-                    ? "Download resume"
-                    : "Resume coming soon; contact me"
-                }
+                ariaLabel={`${RESUME_CONFIG.viewLabel} (opens in a new tab)`}
               >
-                <Download className="size-4" aria-hidden="true" />
-                {hasResume ? RESUME_CONFIG.label : "Resume coming soon"}
+                <ExternalLink className="size-4" aria-hidden="true" />
+                {RESUME_CONFIG.viewLabel}
               </ButtonLink>
             </div>
 
@@ -131,7 +125,7 @@ export function Hero({ profile, projects }: HeroProps) {
                   className="size-3.5 text-accent-text"
                   aria-hidden="true"
                 />
-                {String(projects.length).padStart(2, "0")} projects on GitHub
+                {String(projects.length).padStart(2, "0")} projects
               </li>
             </ul>
           </div>

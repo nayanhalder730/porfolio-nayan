@@ -5,7 +5,7 @@
   "email": "nayanh730@gmail.com",
   "phone": "+8801770780381",
   "whatsapp": "+8801770780381",
-  "about": "I am learning to build modern web applications and want to become a full-stack developer. I started learning through YouTube and online courses about a year ago. I enjoy coding, gaming, and travelling.",
+  "about": "I'm a Full Stack Developer based in Dhaka, Bangladesh, focused on building practical, responsive web applications. I work across the stack — JavaScript, TypeScript, React.js and Next.js on the frontend, with Node.js, Express.js and MongoDB on the backend — and enjoy connecting interfaces to APIs, databases and authentication. I learn best by building real projects and improving through hands-on challenges.",
   "experienceNote": "No professional experience yet.",
   "socials": [
     {
@@ -16,7 +16,7 @@
     {
       "platform": "linkedin",
       "label": "LinkedIn",
-      "url": "https://linkedin.com/in/nayan-halder-dev"
+      "url": "https://www.linkedin.com/in/nayan-halder-dev/"
     },
     {
       "platform": "facebook",
@@ -33,11 +33,9 @@
     {
       "category": "Frontend",
       "items": [
-        "HTML",
-        "CSS",
         "JavaScript",
         "TypeScript",
-        "React",
+        "React.js",
         "Next.js",
         "Tailwind CSS"
       ]
@@ -51,8 +49,8 @@
       "items": ["MongoDB"]
     },
     {
-      "category": "Authentication",
-      "items": ["Better Auth"]
+      "category": "Tools",
+      "items": ["Git", "GitHub", "VS Code"]
     }
   ],
   "education": [

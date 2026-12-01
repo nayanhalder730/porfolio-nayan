@@ -14,17 +14,23 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const title = "Nayan Halder — Full Stack Developer";
+const description =
+  "Junior Full Stack Developer from Dhaka, Bangladesh building responsive web applications with JavaScript, TypeScript, React.js, Next.js, Node.js, Express.js and MongoDB. Explore projects and download the resume.";
+
 export const metadata: Metadata = {
   title: {
-    default: "Nayan Halder — Full Stack Developer",
+    default: `${title} | React, Next.js & Node.js`,
     template: "%s | Nayan Halder",
   },
-  description:
-    "Portfolio of Nayan Halder, a Full Stack Developer from Dhaka, Bangladesh, building modern full-stack web applications with React, Next.js, Node.js, Express.js, and MongoDB.",
+  description,
   keywords: [
     "Nayan Halder",
     "Full Stack Developer",
-    "React",
+    "Junior Full Stack Developer",
+    "JavaScript",
+    "TypeScript",
+    "React.js",
     "Next.js",
     "Node.js",
     "Express.js",
@@ -45,15 +51,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Nayan Halder",
-    title: "Nayan Halder — Full Stack Developer",
-    description:
-      "Full Stack Developer from Dhaka, Bangladesh. Explore projects built with React, Next.js, Node.js, Express.js, and MongoDB.",
+    title,
+    description,
   },
   twitter: {
     card: "summary",
-    title: "Nayan Halder — Full Stack Developer",
-    description:
-      "Full Stack Developer from Dhaka, Bangladesh. Explore projects built with React, Next.js, Node.js, Express.js, and MongoDB.",
+    title,
+    description,
   },
 };
 

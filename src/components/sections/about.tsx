@@ -61,60 +61,22 @@ export function About({ profile, projects }: AboutProps) {
               id="about-heading"
               eyebrow="About"
               title="A Full Stack Developer, learning by building."
-              description="An honest look at where I started, what I'm learning, and what keeps me going."
+              description="A concise look at my background, focus and the work I'm doing now."
             />
 
-            <div className="mt-8 space-y-6 text-base leading-8 text-muted">
+            <div className="mt-8 space-y-5 text-base leading-8 text-muted">
               <p className="text-lg leading-8 text-muted">{profile.about}</p>
-
-              <div className="space-y-4">
-                <h4 className="text-sm font-semibold text-heading">
-                  Programming journey
-                </h4>
-                <p className="text-muted">
-                  I started learning web development about a year ago through
-                  YouTube tutorials and online courses. Since then, I&apos;ve been
-                  applying every new concept to hands-on projects, working across
-                  the stack to build complete web applications.
-                </p>
-              </div>
-
-              <div className="space-y-4">
-                <h4 className="text-sm font-semibold text-heading">
-                  Self-learning process
-                </h4>
-                <p className="text-muted">
-                  Most of what I know has come from self-directed learning —
-                  YouTube tutorials, online courses, and plenty of practice. I&apos;m
-                  now focused on turning that foundation into complete, working
-                  web applications.
-                </p>
-              </div>
-
-              <div className="space-y-4">
-                <h4 className="text-sm font-semibold text-heading">
-                  Development focus
-                </h4>
-                <p className="text-muted">
-                  I enjoy building full-stack web applications — from interface
-                  details to data and authentication. On the frontend I work with
-                  React, Next.js, TypeScript, and Tailwind CSS; on the backend I
-                  use Node.js, Express.js, and MongoDB. I&apos;m especially interested
-                  in turning that stack into practical tools and portals.
-                </p>
-              </div>
-
-              <div className="space-y-4">
-                <h4 className="text-sm font-semibold text-heading">
-                  Current technical interests
-                </h4>
-                <p className="text-muted">
-                  I&apos;m exploring authentication (Better Auth), full-stack
-                  frameworks (Next.js), and practical UI libraries (Tailwind
-                  CSS, HeroUI, DaisyUI). Every new concept goes straight into a
-                  project.
-                </p>
-              </div>
+              <p>
+                Most of what I know comes from self-directed learning — YouTube
+                tutorials, online courses and consistent practice. I apply each
+                new concept to projects that cover interfaces, APIs, databases
+                and authentication.
+              </p>
+              <p>
+                I enjoy turning ideas into practical, responsive applications
+                and growing through real-world challenges, one project at a
+                time.
+              </p>
             </div>
 
             <div className="mt-8">
@@ -134,18 +96,6 @@ export function About({ profile, projects }: AboutProps) {
                   </li>
                 ))}
               </ul>
-            </div>
-
-            <div className="mt-8 space-y-4">
-              <h4 className="text-sm font-semibold text-heading">
-                Future goals
-              </h4>
-              <p className="text-muted">
-                I aim to keep building a stronger full-stack foundation,
-                learning consistently and turning each concept into a working
-                project. My goal is to become a confident Full Stack Developer
-                capable of shipping complete, production-ready applications.
-              </p>
             </div>
           </div>
 

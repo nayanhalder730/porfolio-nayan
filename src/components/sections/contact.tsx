@@ -1,9 +1,10 @@
-import { Mail, MapPin } from "lucide-react";
+import { ExternalLink, Mail, MapPin } from "lucide-react";
 import type { Profile } from "@/types";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SocialLinks } from "@/components/ui/social-links";
+import { RESUME_CONFIG } from "@/lib/resume";
 
 interface ContactProps {
   readonly profile: Profile;
@@ -73,6 +74,17 @@ export function Contact({ profile }: ContactProps) {
                     WhatsApp
                   </ButtonLink>
                 ) : null}
+
+                <ButtonLink
+                  href={RESUME_CONFIG.path}
+                  external
+                  variant="ghost"
+                  size="lg"
+                  ariaLabel={`${RESUME_CONFIG.viewLabel} (opens in a new tab)`}
+                >
+                  <ExternalLink className="size-4" aria-hidden="true" />
+                  {RESUME_CONFIG.viewLabel}
+                </ButtonLink>
 
                 <span className="inline-flex items-center gap-2 px-1 text-sm text-muted">
                   <MapPin
