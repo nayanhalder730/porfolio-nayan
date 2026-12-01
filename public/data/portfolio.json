@@ -42,7 +42,7 @@
     },
     {
       "category": "Backend",
-      "items": ["Node.js", "Express.js"]
+      "items": ["Node.js", "Express.js","JWT", "REST API", "Stripe "]
     },
     {
       "category": "Database",
@@ -50,7 +50,7 @@
     },
     {
       "category": "Tools",
-      "items": ["Git", "GitHub", "VS Code"]
+      "items": ["Git", "GitHub", "VS Code","Figma","Opencode","Ollama"]
     }
   ],
   "education": [
