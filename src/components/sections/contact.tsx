@@ -17,12 +17,12 @@ export function Contact({ profile }: ContactProps) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-24 border-t border-white/5 pb-20 pt-20 sm:pb-24 sm:pt-24 lg:pb-28 lg:pt-28"
+      className="scroll-mt-24 border-t border-line pb-20 pt-20 sm:pb-24 sm:pt-24 lg:pb-28 lg:pt-28"
     >
       <Container>
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-violet-500/[0.14] via-[#0c0c15]/80 to-sky-500/[0.10] px-6 py-12 sm:px-10 sm:py-16 lg:px-16">
+        <div className="relative overflow-hidden rounded-3xl border border-line-strong bg-gradient-to-br from-accent-soft via-glass to-sky-soft px-6 py-12 sm:px-10 sm:py-16 lg:px-16">
           <div
-            className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-violet-500/20 blur-3xl"
+            className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-accent-soft blur-3xl"
             aria-hidden="true"
           />
           <div
@@ -74,33 +74,33 @@ export function Contact({ profile }: ContactProps) {
                   </ButtonLink>
                 ) : null}
 
-                <span className="inline-flex items-center gap-2 px-1 text-sm text-zinc-400">
+                <span className="inline-flex items-center gap-2 px-1 text-sm text-muted">
                   <MapPin
-                    className="size-4 text-violet-300"
+                    className="size-4 text-accent-text"
                     aria-hidden="true"
                   />
                   {profile.location}
                 </span>
               </div>
 
-              {!phoneNumber && !whatsappNumber && (
-                <p className="mt-4 text-sm text-zinc-500">
+              {!phoneNumber && !whatsappNumber ? (
+                <p className="mt-4 text-sm text-subtle">
                   Phone and WhatsApp contact details are not yet provided. Add
                   them to <code className="font-mono">public/data/portfolio.json</code>
                   to display them here.
                 </p>
-              )}
+              ) : null}
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-[#08080c]/40 p-5 backdrop-blur">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+            <div className="rounded-2xl border border-line-strong bg-card-raised p-5 backdrop-blur">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
                 Find me online
               </p>
               <div className="mt-4">
                 {profile.socials.length > 0 ? (
                   <SocialLinks socials={profile.socials} variant="rows" />
                 ) : (
-                  <p className="text-sm leading-6 text-zinc-400">
+                  <p className="text-sm leading-6 text-muted">
                     Social links are being updated.
                   </p>
                 )}

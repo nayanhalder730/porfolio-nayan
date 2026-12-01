@@ -93,7 +93,7 @@ export function MobileMenu({ profile }: MobileMenuProps) {
         aria-expanded={open}
         aria-controls="mobile-nav"
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-        className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-zinc-300 transition hover:border-violet-400/30 hover:text-white"
+        className="grid size-10 place-items-center rounded-xl border border-line-strong bg-glass text-muted transition hover:border-accent-line-strong hover:text-heading"
       >
         {open ? (
           <X className="size-5" aria-hidden="true" />
@@ -106,7 +106,7 @@ export function MobileMenu({ profile }: MobileMenuProps) {
         <div
           ref={panelRef}
           id="mobile-nav"
-          className="animate-fade-in absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/5 bg-[#08080c] shadow-2xl shadow-black/40 sm:h-[calc(100dvh-4.5rem)]"
+          className="animate-fade-in absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-background shadow-panel sm:h-[calc(100dvh-4.5rem)]"
         >
           <nav
             aria-label="Mobile"
@@ -118,11 +118,11 @@ export function MobileMenu({ profile }: MobileMenuProps) {
                   <a
                     href={item.href}
                     onClick={closeMenu}
-                    className="flex items-center justify-between rounded-xl px-3 py-3 text-base text-zinc-300 transition hover:bg-white/[0.05] hover:text-white"
+                    className="flex items-center justify-between rounded-xl px-3 py-3 text-base text-muted transition hover:bg-glass-hover hover:text-heading"
                   >
                     {item.label}
                     <ArrowUpRight
-                      className="size-4 text-zinc-600"
+                      className="size-4 text-faint"
                       aria-hidden="true"
                     />
                   </a>
@@ -130,7 +130,7 @@ export function MobileMenu({ profile }: MobileMenuProps) {
               ))}
             </ul>
 
-            <div className="mt-3 border-t border-white/5 pt-4">
+            <div className="mt-3 border-t border-line pt-4">
               <a
                 href={`mailto:${profile.email}`}
                 onClick={closeMenu}
@@ -140,7 +140,7 @@ export function MobileMenu({ profile }: MobileMenuProps) {
                 Email me
               </a>
               <div className="mt-4 flex items-center justify-between">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-600">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
                   Find me
                 </span>
                 <SocialLinks socials={profile.socials} />

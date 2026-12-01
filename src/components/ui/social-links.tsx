@@ -48,17 +48,17 @@ export function SocialLinks({
             <li key={social.platform}>
               <a
                 href={social.url}
-                className="group flex items-center gap-3 rounded-xl border border-white/8 bg-white/[0.03] px-4 py-3 text-sm text-zinc-300 transition hover:border-violet-400/30 hover:bg-white/[0.06] hover:text-white"
+                className="group flex items-center gap-3 rounded-xl border border-line bg-glass px-4 py-3 text-sm text-muted transition hover:border-accent-line-strong hover:bg-glass-hover hover:text-heading"
                 {...(isExternal
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
               >
-                <span className="grid size-8 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-400 transition group-hover:border-violet-400/30 group-hover:text-violet-200">
+                <span className="grid size-8 place-items-center rounded-lg border border-line-strong bg-glass text-muted transition group-hover:border-accent-line-strong group-hover:text-accent-text">
                   <SocialIcon platform={social.platform} className="size-4" />
                 </span>
                 <span>{social.label}</span>
                 <ArrowUpRight
-                  className="ml-auto size-4 text-zinc-600 transition group-hover:text-violet-300"
+                  className="ml-auto size-4 text-faint transition group-hover:text-accent-text"
                   aria-hidden="true"
                 />
                 {isExternal ? (
@@ -84,7 +84,7 @@ export function SocialLinks({
               aria-label={`${social.label}${
                 isExternal ? " (opens in a new tab)" : ""
               }`}
-              className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 transition hover:-translate-y-0.5 hover:border-violet-400/40 hover:bg-violet-500/10 hover:text-violet-200"
+              className="grid size-10 place-items-center rounded-full border border-line-strong bg-glass text-muted transition hover:-translate-y-0.5 hover:border-accent-line-strong hover:bg-accent-soft hover:text-accent-text"
               {...(isExternal
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}

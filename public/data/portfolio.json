@@ -1,6 +1,6 @@
 {
   "name": "Nayan Halder",
-  "role": "MERN Stack Developer",
+  "role": "Full Stack Developer",
   "location": "Dhaka, Bangladesh",
   "email": "nayanh730@gmail.com",
   "phone": "+8801770780381",
@@ -63,7 +63,7 @@
     },
     {
       "level": "University",
-      "status": "incomplete",
+      "status": "Last year",
       "description": "University education has not been completed."
     }
   ],

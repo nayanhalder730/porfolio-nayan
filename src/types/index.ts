@@ -11,7 +11,7 @@ export interface SkillGroup {
   readonly items: readonly string[];
 }
 
-export type EducationStatus = "completed" | "incomplete";
+export type EducationStatus = "completed" | "incomplete" | "Last year";
 
 export interface EducationEntry {
   readonly level: string;

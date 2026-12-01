@@ -1,5 +1,4 @@
-
-import type { ReactNode, MouseEvent } from "react";
+import type { ReactNode } from "react";
 
 type ButtonVariant = "primary" | "secondary" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
@@ -20,10 +19,10 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-to-r from-violet-500 to-sky-500 text-white shadow-lg shadow-violet-950/40 hover:from-violet-400 hover:to-sky-400 hover:shadow-violet-900/50",
+    "bg-[image:linear-gradient(100deg,var(--primary-from),var(--primary-to))] text-white shadow-soft hover:bg-[image:linear-gradient(100deg,var(--primary-hover-from),var(--primary-hover-to))] hover:shadow-glow",
   secondary:
-    "border border-white/12 bg-white/[0.04] text-zinc-200 hover:border-violet-400/40 hover:bg-white/[0.08] hover:text-white",
-  ghost: "text-zinc-400 hover:text-white",
+    "border border-line-strong bg-glass text-muted hover:border-accent-line-strong hover:bg-glass-hover hover:text-heading",
+  ghost: "text-muted hover:bg-glass hover:text-heading",
 };
 
 const sizes: Record<ButtonSize, string> = {

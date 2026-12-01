@@ -1,6 +1,6 @@
 # portfolio-nayan
 
-Personal portfolio built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, and Lucide React.
+A single-page portfolio for a Full Stack Developer, built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, and Lucide React.
 
 ## Stack
 
@@ -9,6 +9,8 @@ Personal portfolio built with Next.js 16 (App Router), TypeScript, Tailwind CSS 
 - TypeScript 5 (strict)
 - Tailwind CSS v4 via the `@tailwindcss/turbopack` loader
 - Lucide React icons
+
+The site is fully static: all content is imported from local JSON files at build time. There is no backend, database, or external API, and no separate project detail route.
 
 ## Scripts
 
@@ -24,24 +26,34 @@ npm run typecheck  # generate route types, then run tsc
 ## Structure
 
 - `src/app/layout.tsx` — root layout, fonts, and site metadata
-- `src/app/page.tsx` — home route and request-time data loading
-- `src/app/projects/[slug]/page.tsx` — dynamic project detail route
-- `src/app/globals.css` — Tailwind import, theme tokens, and global styles
-- `src/components/` — layout, section, and reusable UI components
-- `src/lib/portfolio-data.ts` — typed JSON fetching and runtime validation
+- `src/app/page.tsx` — the single page: navbar, hero, about, skills, projects, education, contact, footer
+- `src/app/globals.css` — Tailwind import, theme tokens, animations, and global styles
+- `src/lib/portfolio-data.ts` — imports and validates the two JSON files
 - `src/lib/resume.ts` — resume path configuration
 - `src/types/` — shared TypeScript types
-- `public/data/portfolio.json` — profile, skills, education, and experience content
-- `public/data/projects.json` — the portfolio projects
+- `src/components/sections/` — the page sections
+- `src/components/layout/` — navbar, mobile menu, navigation data, footer
+- `src/components/ui/` — reusable cards, buttons, tags, and icons
+- `public/data/portfolio.json` — profile, skills, education, contact details, and social links
+- `public/data/projects.json` — the four portfolio projects
 - `public/profil.jpg` — professional profile photo
 - `public/` — other static assets
 
 ## Content
 
-Portfolio content lives in `public/data/portfolio.json` and
-`public/data/projects.json`. The homepage fetches both files from
-`/data/portfolio.json` and `/data/projects.json`, validates their shape, and
-caches the result for an hour.
+All portfolio content lives in two JSON files and is imported directly by
+`src/lib/portfolio-data.ts`. The module validates their shape at build time;
+it does not fetch them over HTTP. To add or change content, edit the JSON —
+no component edits are needed for ordinary text, skills, education, or projects.
+
+The homepage sections are, in order: Navbar, Hero, About Me, Technical Skills,
+Featured Projects, Education / Background, Contact, Footer. All navigation links
+are same-page anchors.
+
+### Navigation
+
+Section links are defined in `src/components/layout/navigation.ts`. When you add
+or rename a section, update both that file and the `id` on the matching section.
 
 ### Project screenshots
 
@@ -53,6 +65,9 @@ shows a graceful fallback (initials). To add a real screenshot:
 2. Set the `image` field in `public/data/projects.json` to
    `/projects/<slug>.jpg`.
 
+Every project's GitHub repository and live demo URL are stored in
+`public/data/projects.json` and rendered directly on the homepage.
+
 ### Resume
 
 The Hero section includes a `Download Resume` button. To wire up a real resume:
@@ -60,46 +75,25 @@ The Hero section includes a `Download Resume` button. To wire up a real resume:
 1. Place your PDF file in the `public` folder (for example, `public/resume.pdf`).
 2. Update `src/lib/resume.ts` — change the `path` field in `RESUME_CONFIG`
    to match your file (for example, `"/resume.pdf"` or `"/docs/resume.pdf"`).
-3. When no resume file exists, the button shows a placeholder message instead
-   of linking to a nonexistent file.
+3. When the default path is unchanged, the button shows a placeholder linking
+   to the contact section instead of pointing to a nonexistent file.
 
 ### Phone and WhatsApp
 
-Contact methods (phone, WhatsApp) are optional. Add them to
-`public/data/portfolio.json`:
-
-```json
-{
-  "phone": "+1234567890",
-  "whatsapp": "+1234567890"
-}
-```
-
-When not provided, only the email contact is shown, along with a note that
-phone/WhatsApp details can be added.
-
-Server-side fetches need an absolute URL. The app derives one from the incoming
-request host and protocol. For deployments with a fixed public origin, set
-`NEXT_PUBLIC_SITE_URL` (for example, `https://example.com`) to override it.
-
-Tailwind is configured through the Turbopack loader in `next.config.ts`; there is no PostCSS config.
+Contact methods (phone, WhatsApp) are stored in `public/data/portfolio.json`.
+When they are absent, only email is shown along with a note explaining how to
+add them.
 
 ## Deployment
 
-This project is ready for deployment on Vercel (or any Next.js-compatible
-hosting platform).
-
-### Deploy to Vercel
+The project works on any Next.js-compatible host, including Vercel.
 
 1. Push the repository to GitHub.
 2. In the Vercel dashboard, click "Add New Project" and import the repository.
-3. Vercel will detect Next.js automatically. Use the default build settings.
-4. If you have a fixed production domain, set the `NEXT_PUBLIC_SITE_URL`
-   environment variable in Vercel (for example, `https://your-domain.com`).
-5. Click "Deploy".
+3. Vercel detects Next.js automatically; no build command changes are needed.
+4. Click "Deploy".
 
-No build command changes are required. The production build (`npm run build`)
-must pass before deploying.
+`npm run build` must pass before deploying.
 
 ### Local production preview
 

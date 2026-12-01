@@ -12,27 +12,3 @@ export const RESUME_CONFIG = {
   /** Button label shown in the Hero section. */
   label: "Download Resume",
 } as const;
-
-/**
- * Checks whether the resume file exists in the public directory.
- * Runs on the server (Node.js file system).
- */
-export async function resumeExists(resumePath: string): Promise<boolean> {
-  "use server";
-
-  try {
-    const fs = await import("fs/promises");
-    const path = await import("path");
-
-    const publicFilePath = path.join(
-      process.cwd(),
-      "public",
-      resumePath.replace(/^\//, ""),
-    );
-
-    await fs.access(publicFilePath);
-    return true;
-  } catch {
-    return false;
-  }
-}

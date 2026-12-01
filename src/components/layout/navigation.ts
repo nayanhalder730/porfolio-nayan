@@ -3,17 +3,19 @@ export interface NavItem {
   readonly href: string;
 }
 
+/** All links are same-page anchors — the whole portfolio lives on `/`. */
 export const primaryNav: readonly NavItem[] = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const footerNav: readonly NavItem[] = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
-  { label: "Background", href: "#background" },
   { label: "Projects", href: "#projects" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];

@@ -1,27 +1,19 @@
-import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
+import portfolioJson from "../../public/data/portfolio.json";
+import projectsJson from "../../public/data/projects.json";
 import type {
-  EducationEntry,
   EducationStatus,
-  ExperienceEntry,
   Profile,
   Project,
-  SkillGroup,
   SocialLink,
   SocialPlatform,
 } from "@/types";
 
-export interface PortfolioSnapshot {
-  readonly profile: Profile | null;
-  readonly projects: readonly Project[];
-  readonly profileError: string | null;
-  readonly projectsError: string | null;
-}
-
-interface FetchResult<T> {
-  readonly data: T | null;
-  readonly error: string | null;
-}
+/**
+ * Content comes from the two local JSON files in `public/data`. Importing them
+ * directly keeps the portfolio fully static — no backend, API, or network fetch
+ * is involved. The guards below validate the shape at build time so a bad edit
+ * to either JSON file fails loudly instead of silently breaking the UI.
+ */
 
 const socialPlatforms: readonly SocialPlatform[] = [
   "email",
@@ -33,6 +25,7 @@ const socialPlatforms: readonly SocialPlatform[] = [
 const educationStatuses: readonly EducationStatus[] = [
   "completed",
   "incomplete",
+  "Last year",
 ];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -57,7 +50,7 @@ function isSocialLink(value: unknown): value is SocialLink {
   );
 }
 
-function isSkillGroup(value: unknown): value is SkillGroup {
+function isSkillGroup(value: unknown): value is { category: string; items: string[] } {
   return (
     isRecord(value) &&
     isString(value.category) &&
@@ -65,7 +58,11 @@ function isSkillGroup(value: unknown): value is SkillGroup {
   );
 }
 
-function isEducationEntry(value: unknown): value is EducationEntry {
+function isEducationEntry(value: unknown): value is {
+  level: string;
+  status: EducationStatus;
+  description: string;
+} {
   return (
     isRecord(value) &&
     isString(value.level) &&
@@ -75,7 +72,13 @@ function isEducationEntry(value: unknown): value is EducationEntry {
   );
 }
 
-function isExperienceEntry(value: unknown): value is ExperienceEntry {
+function isExperienceEntry(value: unknown): value is {
+  role: string;
+  organization: string;
+  period: string;
+  description: string;
+  technologies: string[];
+} {
   return (
     isRecord(value) &&
     isString(value.role) &&
@@ -130,103 +133,30 @@ function isProjectList(value: unknown): value is Project[] {
   return Array.isArray(value) && value.every(isProject);
 }
 
-async function fetchJson<T>(
-  url: string,
-  validate: (value: unknown) => value is T,
-): Promise<FetchResult<T>> {
-  try {
-    const response = await fetch(url, {
-      headers: { Accept: "application/json" },
-    });
-
-    if (!response.ok) {
-      return {
-        data: null,
-        error: `Request failed with status ${response.status}.`,
-      };
-    }
-
-    const json: unknown = await response.json();
-
-    if (!validate(json)) {
-      return {
-        data: null,
-        error: "The data file has an unexpected shape.",
-      };
-    }
-
-    return { data: json, error: null };
-  } catch {
-    return {
-      data: null,
-      error: "The data file could not be reached.",
-    };
+function requireValid<T>(
+  value: unknown,
+  guard: (value: unknown) => value is T,
+  label: string,
+): T {
+  if (!guard(value)) {
+    throw new Error(`${label} has an unexpected shape. Check it against src/types/index.ts.`);
   }
+  return value;
 }
 
-/**
- * Public files are served from the same origin. A relative URL cannot be used
- * in a server-side fetch, so derive an absolute origin from the request and
- * allow an explicit override for deployments with a fixed public URL.
- */
-async function getSiteOrigin(): Promise<string> {
-  const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL
-    ?.trim()
-    .replace(/\/+$/, "");
+export const profile: Profile = requireValid(
+  portfolioJson,
+  isProfile,
+  "public/data/portfolio.json",
+);
 
-  if (configuredOrigin) {
-    return configuredOrigin;
-  }
+export const projects: readonly Project[] = requireValid(
+  projectsJson,
+  isProjectList,
+  "public/data/projects.json",
+);
 
-  const headerList = await headers();
-  const host = (headerList.get("x-forwarded-host") ?? headerList.get("host"))
-    ?.split(",")[0]
-    ?.trim();
-
-  if (!host) {
-    throw new Error("Unable to determine the site origin.");
-  }
-
-  const forwardedProtocol = headerList
-    .get("x-forwarded-proto")
-    ?.split(",")[0]
-    ?.trim();
-  const isLocal =
-    host.startsWith("localhost") ||
-    host.startsWith("127.0.0.1") ||
-    host.startsWith("[::1]");
-  const protocol = forwardedProtocol ?? (isLocal ? "http" : "https");
-
-  return `${protocol}://${host}`;
-}
-
-async function fetchPortfolioData(origin: string): Promise<PortfolioSnapshot> {
-  "use cache";
-  cacheLife("hours");
-
-  const [portfolio, projects] = await Promise.all([
-    fetchJson(`${origin}/data/portfolio.json`, isProfile),
-    fetchJson(`${origin}/data/projects.json`, isProjectList),
-  ]);
-
-  return {
-    profile: portfolio.data,
-    profileError: portfolio.error,
-    projects: projects.data ?? [],
-    projectsError: projects.error,
-  };
-}
-
-export async function getPortfolioData(): Promise<PortfolioSnapshot> {
-  try {
-    const origin = await getSiteOrigin();
-    return await fetchPortfolioData(origin);
-  } catch {
-    return {
-      profile: null,
-      projects: [],
-      profileError: "The portfolio data could not be loaded.",
-      projectsError: "The project data could not be loaded.",
-    };
-  }
-}
+/** GitHub profile URL, read from the protected social links in portfolio.json. */
+export const githubUrl = profile.socials.find(
+  (social) => social.platform === "github",
+)?.url;
