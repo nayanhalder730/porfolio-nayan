@@ -21,7 +21,7 @@ export function Skills({ profile }: SkillsProps) {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="scroll-mt-24 border-t border-line py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-24 border-t border-line py-8 sm:py-10 lg:py-12"
     >
       <Container>
         <SectionHeading
@@ -31,7 +31,7 @@ export function Skills({ profile }: SkillsProps) {
           description="A focused full-stack toolkit, grouped by how I use it."
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:mt-10">
           {profile.skills.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-line-strong bg-glass p-6 sm:col-span-2">
               <p className="text-sm leading-6 text-muted">

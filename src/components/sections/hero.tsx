@@ -29,7 +29,7 @@ export function Hero({ profile, projects }: HeroProps) {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden pb-20 pt-16 sm:pb-24 sm:pt-24 lg:pb-28 lg:pt-28"
+      className="relative overflow-hidden pb-8 pt-7 sm:pb-10 sm:pt-10 lg:pb-12 lg:pt-12"
     >
       <div
         className="pointer-events-none absolute -left-40 top-10 size-96 rounded-full bg-violet-600/10 blur-[120px]"
@@ -51,6 +51,8 @@ export function Hero({ profile, projects }: HeroProps) {
               {profile.role}
             </div>
 
+            
+
             <h1
               id="hero-heading"
               className="mt-7 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight text-heading sm:text-5xl lg:text-6xl"
@@ -66,8 +68,9 @@ export function Hero({ profile, projects }: HeroProps) {
 
             <p className="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
               I work with JavaScript, TypeScript, React.js, Next.js, Node.js and
-              Express.js to build responsive applications with APIs, databases
-              and authentication. Based in {profile.location}.
+              Express.js to build practical full-stack applications with APIs,
+              databases and authentication. I&apos;m continuously learning and
+              improving through hands-on projects. Based in {profile.location}.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -81,53 +84,17 @@ export function Hero({ profile, projects }: HeroProps) {
                 {RESUME_CONFIG.label}
               </ButtonLink>
 
+              <ButtonLink href="#projects" variant="secondary" size="lg">
+                View Projects
+              </ButtonLink>
+
               <ButtonLink href="#contact" variant="secondary" size="lg">
                 <Mail className="size-4" aria-hidden="true" />
                 Contact Me
               </ButtonLink>
 
-              <ButtonLink
-                href={RESUME_CONFIG.path}
-                external
-                variant="ghost"
-                size="lg"
-                ariaLabel={`${RESUME_CONFIG.viewLabel} (opens in a new tab)`}
-              >
-                <ExternalLink className="size-4" aria-hidden="true" />
-                {RESUME_CONFIG.viewLabel}
-              </ButtonLink>
             </div>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
-                Find me
-              </span>
-              <SocialLinks socials={profile.socials} />
-            </div>
-
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-subtle">
-              <li className="inline-flex items-center gap-1.5">
-                <MapPin
-                  className="size-3.5 text-accent-text"
-                  aria-hidden="true"
-                />
-                {profile.location}
-              </li>
-              <li className="inline-flex items-center gap-1.5">
-                <GraduationCap
-                  className="size-3.5 text-accent-text"
-                  aria-hidden="true"
-                />
-                HSC completed
-              </li>
-              <li className="inline-flex items-center gap-1.5">
-                <FolderGit2
-                  className="size-3.5 text-accent-text"
-                  aria-hidden="true"
-                />
-                {String(projects.length).padStart(2, "0")} projects
-              </li>
-            </ul>
           </div>
 
           <div className="animate-fade-up-delayed relative mx-auto w-full min-w-0 max-w-md lg:justify-self-end">

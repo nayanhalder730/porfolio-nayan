@@ -16,7 +16,7 @@ export function Projects({ projects, githubUrl }: ProjectsProps) {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-24 border-t border-line py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-24 border-t border-line py-8 sm:py-10 lg:py-12"
     >
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -32,7 +32,7 @@ export function Projects({ projects, githubUrl }: ProjectsProps) {
         </div>
 
         {projects.length === 0 ? (
-          <div className="mt-12 rounded-2xl border border-dashed border-line-strong bg-glass p-6 sm:p-8">
+          <div className="mt-8 rounded-2xl border border-dashed border-line-strong bg-glass p-6 sm:p-8 sm:mt-10">
             <h3 className="text-base font-semibold text-heading">
               No projects to display yet
             </h3>
@@ -41,7 +41,7 @@ export function Projects({ projects, githubUrl }: ProjectsProps) {
             </p>
           </div>
         ) : (
-          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 sm:mt-10">
             {projects.map((project, index) => (
               <ProjectCard key={project.slug} project={project} index={index} />
             ))}
@@ -49,7 +49,7 @@ export function Projects({ projects, githubUrl }: ProjectsProps) {
         )}
 
         {githubUrl ? (
-          <div className="mt-10 flex justify-center">
+          <div className="mt-8 flex justify-center">
             <ButtonLink href={githubUrl} external variant="secondary">
               <GitHubIcon className="size-4" />
               More on GitHub

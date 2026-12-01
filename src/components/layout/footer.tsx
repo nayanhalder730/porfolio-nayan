@@ -13,7 +13,7 @@ export function Footer({ profile }: FooterProps) {
   return (
     <footer className="relative border-t border-line bg-footer">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/30 to-transparent" aria-hidden="true" />
-      <Container className="py-12 sm:py-16">
+      <Container className="py-5 sm:py-6">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <a
@@ -90,7 +90,7 @@ export function Footer({ profile }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-line pt-6 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-4 border-t border-line pt-6 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono">
             Built with Next.js, Tailwind CSS, and Lucide
           </p>

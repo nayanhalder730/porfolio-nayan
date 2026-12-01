@@ -26,8 +26,8 @@ export default function Home() {
       <main id="main" className="flex-1">
         <Hero profile={profile} projects={projects} />
         <About profile={profile} projects={projects} />
-        <Skills profile={profile} />
         <Projects projects={projects} githubUrl={githubUrl} />
+        <Skills profile={profile} />
         <Background profile={profile} />
         <Contact profile={profile} />
       </main>

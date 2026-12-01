@@ -42,7 +42,7 @@ export function Background({ profile }: BackgroundProps) {
     <section
       id="education"
       aria-labelledby="education-heading"
-      className="scroll-mt-24 border-t border-line py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-24 border-t border-line py-8 sm:py-10 lg:py-12"
     >
       <Container>
         <SectionHeading
@@ -52,7 +52,7 @@ export function Background({ profile }: BackgroundProps) {
           description="No inflated timeline — just the foundation I'm building from and the direction I'm heading."
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 lg:grid-cols-2">
           <div className="rounded-2xl border border-line bg-glass p-6 sm:p-8">
             <div className="flex items-center gap-3 border-b border-line pb-5">
               <span className="grid size-10 place-items-center rounded-xl border border-accent-line bg-accent-soft text-accent-text">

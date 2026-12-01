@@ -18,7 +18,7 @@ export function Contact({ profile }: ContactProps) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-24 border-t border-line pb-20 pt-20 sm:pb-24 sm:pt-24 lg:pb-28 lg:pt-28"
+      className="scroll-mt-24 border-t border-line pb-8 pt-8 sm:pb-10 sm:pt-10 lg:pb-12 lg:pt-12"
     >
       <Container>
         <div className="relative overflow-hidden rounded-3xl border border-line-strong bg-gradient-to-br from-accent-soft via-glass to-sky-soft px-6 py-12 sm:px-10 sm:py-16 lg:px-16">
